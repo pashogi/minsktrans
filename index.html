@@ -4,6 +4,7 @@
 		<link rel="icon" type="image/svg+xml" href="https://raw.githubusercontent.com/pashogi/minsktrans/6b5d870e24db74ee8c1c008fc64d6bf726209f27/minsktrans.svg">
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width">
+		<meta name="color-scheme" content="light dark">
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap">
@@ -20,23 +21,17 @@
 	h1, h2, p {
 	font-family: Ubuntu;
 	}
-
-  :root {
-    --bg: #ffffff;
-    --text: #1a1a1a;
-    --link: #0b5fff;
-  }
+	
+ :root { --bg:#fff; --text:#1a1a1a; --link:#0b5fff; }
+  :root[data-theme="dark"] { --bg:#121212; --text:#e8e8e8; --link:#8ab4ff; }
   @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #121212;
-      --text: #e8e8e8;
-      --link: #8ab4ff;
-    }
+    :root:not([data-theme="light"]) { --bg:#121212; --text:#e8e8e8; --link:#8ab4ff; }
   }
-  body { background: var(--bg); color: var(--text); }
-  a { color: var(--link); }
+  body { background:var(--bg); color:var(--text); }
+  a { color:var(--link); }
+  #theme-btn { position:fixed; top:8px; right:8px; padding:6px 10px; cursor:pointer; }
 
-			
+	
 	p {
 	font-size: 14px;
 	margin-bottom: 10px;
@@ -47,7 +42,7 @@
 
 	a {
 	text-decoration: none;
-/*	color: #0000EE; */
+	/* color: #0000EE; */
 }
 	
 		</style>
@@ -55,6 +50,8 @@
 	</head>
 	
 	<body>
+	
+	<button id="theme-btn" type="button">🌓</button>
 	
 <p><a href="http://qr.minsktrans.by:13282/lookout/board?busstop=52468" target="_blank">2-е&nbsp;кольцо (на&nbsp;Пушкинскую)</a></p>
 <p><a href="http://qr.minsktrans.by:13282/lookout/board?busstop=3937067" target="_blank">Автовокзал</a></p>
@@ -100,6 +97,25 @@
 <p><a href="http://qr.minsktrans.by:13282/lookout/board?busstop=56583" target="_blank">Франциска Скорины (на&nbsp;Академию&nbsp;наук)</a></p>
 <p><a href="http://qr.minsktrans.by:13282/lookout/board?busstop=46161" target="_blank">Центр тенниса</a></p>
 
+
+<script>
+  const root = document.documentElement;
+  const btn = document.getElementById('theme-btn');
+
+  // применяем сохранённый выбор
+  try {
+    const saved = localStorage.getItem('theme');
+    if (saved) root.dataset.theme = saved;
+  } catch (e) {}
+
+  btn.addEventListener('click', () => {
+    const isDark = root.dataset.theme === 'dark' ||
+      (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+    const next = isDark ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+</script>
 	
 	</body>
 	
